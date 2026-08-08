@@ -201,6 +201,8 @@ switch ($editor) {
   case 'bot_spells_entries':
     $searchbar = new Template("templates/bot_spells_entries_editor.tmpl.php");
     break;
+  case 'skills':
+    break;
 }
 
 function build_tabs() {
@@ -241,6 +243,7 @@ function build_tabs() {
   $tabstatus33 = "off";
   $tabstatus34 = "off";
   $tabstatus35 = "off";
+  $tabstatus36 = "off";
 
   $zoneurl = "";
   $npcurl = "";
@@ -361,6 +364,9 @@ function build_tabs() {
     case 'bot_spells_entries':
       $tabstatus35 = "on";
       break;
+    case 'skills':
+      $tabstatus36 = "on";
+      break;
   }
 
   $admin = '';
@@ -406,6 +412,7 @@ function build_tabs() {
         <div class=\"$tabstatus33\"><a href=\"index.php?editor=chat\">Chat</a></div>
         <div class=\"$tabstatus34\"><a href=\"index.php?editor=parcels\">Parcels</a></div>
         <div class=\"$tabstatus35\"><a href=\"index.php?editor=bot_spells_entries\">Bot Spells Entries</a></div>
+        <div class=\"$tabstatus36\"><a href=\"index.php?editor=skills\">Starting Skills</a></div>
         <div style=\"float: right;\">$admin<a href=\"index.php?logout\">Logout</a></div><br><br>
       </div>
 ";

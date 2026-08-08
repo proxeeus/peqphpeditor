@@ -158,6 +158,9 @@ switch ($editor) {
   case 'parcels':
     require_once('lib/parcels.php');
     break;
+  case 'skills':
+    require_once('lib/skills.php');
+    break;
 }
 
 $tmpl->set('javascript', $javascript);
