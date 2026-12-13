@@ -14,7 +14,7 @@ if(isset($_GET['name']) && ($_GET['name'] != '')) {
   else {
     echo "<ul>";
     foreach($results as $result) {
-      extract($result);
+      extract((array)$result);
       print "<li>$id: <a href=\"javascript:parent.document.getElementById('id').value=$id;parent.hideSearch('search')\">$name ($lore)</a></li>";
     }
     echo "</ul>";

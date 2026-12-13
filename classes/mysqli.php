@@ -1,5 +1,8 @@
 <?php
 
+// PHP 8.1+ throws an exception on a failed query. The methods below check for false and report it.
+mysqli_report(MYSQLI_REPORT_OFF);
+
 class mysql extends mysqli {
 
   public function __construct($host, $username, $password, $database, $port) {
@@ -41,7 +44,8 @@ class mysql extends mysqli {
       if ($log_all == 1) {
         logSQL($query);
       }
-      return (isset($row) ? $row : '');
+      // No row: null, not ''. PHP 8 stops with an error on ''['column'], null['column'] is just null.
+      return $row;
     }
     if ($log_error == 1) {
       logSQL($query . " - Error: " . mysqli_error($this));
@@ -55,13 +59,14 @@ class mysql extends mysqli {
     global $log_all, $log_error;
     $query = mysql::add_query_signature($query);
     if ($result = mysqli_query($this, quote_smart($query))) {
+      $array = null;
       while ($row = $result->fetch_assoc()) {
         $array[] = $row;
       }
       if ($log_all == 1) {
         logSQL($query);
       }
-      return (isset($array) ? $array : '');
+      return $array;
     }
     if ($log_error == 1) {
       logSQL($query . " - Error: " . mysqli_error($this));

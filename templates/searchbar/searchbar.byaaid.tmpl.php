@@ -5,7 +5,7 @@
           <strong>1.</strong>
           <select OnChange="gotosite(this.options[this.selectedIndex].value)">
             <option value="">Select an AA</option>
-<? foreach ($aas as $aa): extract($aa); ?>
+<? foreach ($aas as $aa): extract((array)$aa); ?>
             <option value="index.php?editor=<?=$curreditor?>&aaid=<?=$aa['id']?>"<?echo (isset($_GET['aaid']) && $_GET['aaid'] == $aa['id']) ? " selected" : "";?>><?=$aa['name']?> (<?=$aa['id']?>)</option>
 <? endforeach; ?>
               </select>

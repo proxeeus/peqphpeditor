@@ -41,7 +41,7 @@
         <th width="25%" align="center">Classes</th>
 		<th width="25%" align="center">Deities</th>
       </tr>
-<? $x=0; foreach($results as $result): extract($result);?>
+<? $x=0; foreach($results as $result): extract((array)$result);?>
       <tr bgcolor="#<? echo ($x % 2 == 0) ? "CCCCCC" : "AAAAAA"; $x++;?>">
         <td align="center"><?=$id?></td>
         <td align="center"><a href="index.php?editor=aa&aaid=<?=$id?>"><?=$name?></a></td>

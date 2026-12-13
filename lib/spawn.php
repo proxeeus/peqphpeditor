@@ -1034,6 +1034,9 @@ function add_multiple_spawngroup_member() {
 
   $results = $mysql_content_db->query_mult_assoc($query);
 
+  if (!$results)
+    return;
+
   for($x=0; $x<count($results); $x++) {
     $sid = $results[$x]['spawngroupID'];
 
@@ -1146,13 +1149,13 @@ function valid_npc() {
   $sid = $_GET['sid'];
   $npc = $_GET['sgnpcid'];
 
-  if ($npcid == '' || $npcid == $npc) {
+  if (empty($npcid) || $npcid == $npc) {
     $query = "SELECT npcID FROM spawnentry WHERE spawngroupID=$sid limit 1";
     $result = $mysql_content_db->query_assoc($query);
     return $result['npcID'];
   }
 
-  if ($npcid != '' && $npcid != $npc) {
+  if (!empty($npcid) && $npcid != $npc) {
     return $npcid;
   }
 }
@@ -1169,6 +1172,7 @@ function balance_spawns($sid) {
   $result = $mysql_content_db->query_assoc($query);
 
   $count = $result['count'];
+  if ($count == 0) return; // the last member was just deleted
 
   $remainder = 100 % $count;
   $base = floor(100 / $count);

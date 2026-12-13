@@ -5,7 +5,7 @@
               <strong>1.</strong>
               &nbsp;<select OnChange="gotosite(this.options[this.selectedIndex].value)">
                 <option value="">Select a Faction</option>
-<?php foreach ($factions as $faction): extract($faction);?>
+<?php foreach ($factions as $faction): extract((array)$faction);?>
                 <option value="index.php?editor=<?=$curreditor?>&fid=<?=$id?>"<?php if ($currfaction == $id): ?> selected<?php endif;?>><?=$name?></option>
 <?php endforeach;?>
               </select>

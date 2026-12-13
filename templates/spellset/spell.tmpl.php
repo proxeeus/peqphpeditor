@@ -46,7 +46,7 @@
             <th width="5%" align="center">Flags</th>
             <th width="6%" align="center">&nbsp;</th>
           </tr>
-<?$x=0; foreach($spells as $spell): extract($spell);?>
+<?$x=0; foreach($spells as $spell): extract((array)$spell);?>
           <tr<?echo($x % 2 == 1) ? " bgcolor=\"#AAAAAA\"" : " bgcolor=\"#BBBBBB\"";?>>
             <td><?=$name?> [<a href="https://lucy.allakhazam.com/spell.html?source=Live&id=<?=$spellid?>" target="_blank">Lucy</a>]</td>
             <td align="center"><?=$spelltypes[$type]?></td>
@@ -107,7 +107,7 @@
             <th width="5%" align="center">Flags</th>
             <th width="6%" align="center">&nbsp;</th>
           </tr>
-<?$x=0; foreach($parent['spells'] as $spell): extract($spell);?>
+<?$x=0; foreach($parent['spells'] as $spell): extract((array)$spell);?>
           <tr<?echo($x % 2 == 1) ? " bgcolor=\"#AAAAAA\"" : " bgcolor=\"#BBBBBB\"";?>>
             <td><?=$name?> [<a href="https://lucy.allakhazam.com/spell.html?source=Live&id=<?=$spellid?>" target="_blank">Lucy</a>]</td>
             <td align="center"><?=$spelltypes[$type]?></td>

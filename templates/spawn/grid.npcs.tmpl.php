@@ -4,7 +4,7 @@
     </div>
     <div class="table_content">
 <?if($grid_npcs != ''):?>
-<?foreach($grid_npcs as $grid_npc): extract($grid_npc);?>
+<?foreach($grid_npcs as $grid_npc): extract((array)$grid_npc);?>
       <a href="index.php?editor=spawn&z=<?=$currzone?>&zoneid=<?=$currzoneid?>&npcid=<?=$npcid?>"><?=$name?> (<?=$spawngroupid?>) - <?=getNPCName($npcid)?></a><br>
 <?endforeach;?>
 <?endif;?>

@@ -161,7 +161,7 @@ function suggest_id() {
   $result = $mysql->query_assoc($query);
 
   if ($result) {
-    return $result + 1;
+    return $result['id'] + 1;
   }
   else {
     return 1;

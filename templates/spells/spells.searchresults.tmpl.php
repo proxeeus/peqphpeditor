@@ -4,7 +4,7 @@
 <?
 if($results) {
   foreach($results as $result) {
-    extract($result);
+    extract((array)$result);
     echo "<a href='index.php?editor=spells&id=" . $id . "&action=2'>" . $id . " - " . $name . "</a><br>";
   }
 }

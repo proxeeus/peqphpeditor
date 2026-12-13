@@ -1,4 +1,4 @@
-<?extract($user);?>
+<?extract((array)$user);?>
       <center>
         <br><br><br>
         <h1><a href="index.php?admin">Admin Editor</a> >> User Management</h1>

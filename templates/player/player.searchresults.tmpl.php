@@ -4,7 +4,7 @@
     </div>
     <div class="table_content">
 <?if($results != ''):?>
-<?foreach($results as $result): extract($result);?>
+<?foreach($results as $result): extract((array)$result);?>
       <a href="index.php?editor=player&playerid=<?=$id?>"><?=$name?> - (<?=$id?>)</a><br>
 <?endforeach;?>
 <?endif;?>

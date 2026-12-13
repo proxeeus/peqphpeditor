@@ -51,7 +51,7 @@ class session {
       return false;
     }
 
-    extract($result);
+    extract((array)$result);
     
     if ($password == $pw) {
       return true;
@@ -75,7 +75,7 @@ class session {
       return false;
     }
 
-    extract($result);
+    extract((array)$result);
     
     if ($password == $pw) {
       return true;
@@ -94,7 +94,7 @@ class session {
     $pw = $_SESSION['password'];
     $query = "SELECT administrator FROM peq_admin WHERE login=\"$login\"";
     $result = $mysql->query_assoc($query);
-    extract($result);
+    extract((array)$result);
     
     if ($administrator == 1) {
       return true;

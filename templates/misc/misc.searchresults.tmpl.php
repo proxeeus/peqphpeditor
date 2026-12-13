@@ -17,7 +17,7 @@ else {
 <?
   if($fishing != '') {
     foreach($fishing as $fishing) {
-      extract($fishing);
+      extract((array)$fishing);
 ?>
         <tr>
           <td><?echo ($zoneid > 0) ? getZoneName($zoneid) : "All";?></td>
@@ -27,7 +27,7 @@ else {
   }
   elseif($forage != '') {
     foreach($forage as $forage) {
-      extract($forage);
+      extract((array)$forage);
 ?>
         <tr>
           <td><?=getZoneName($zoneid)?></td>
@@ -37,7 +37,7 @@ else {
   }
   elseif($gspawn != '') {
     foreach($gspawn as $gspawn) {
-      extract($gspawn);
+      extract((array)$gspawn);
 ?>
         <tr>
           <td><?=getZoneName($zoneid)?></td>

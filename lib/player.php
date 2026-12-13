@@ -368,7 +368,7 @@ function update_player() {
   global $mysql, $playerid;
 
   $oldstats = player_info();
-  extract($oldstats);
+  extract((array)$oldstats);
 
   $fields = '';
   //Set fields here

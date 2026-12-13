@@ -158,7 +158,7 @@ function update_account() {
   global $mysql, $acctid;
 
   $oldstats = account_info();
-  extract($oldstats);
+  extract((array)$oldstats);
 
   $fields = '';
 //Set fields here

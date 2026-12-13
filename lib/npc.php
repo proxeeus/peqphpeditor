@@ -1357,7 +1357,7 @@ function update_npc() {
   global $mysql_content_db, $npcid, $specialattacks;
 
   $oldstats = npc_info();
-  extract($oldstats);
+  extract((array)$oldstats);
 
   // Define checkbox fields:
   if (!isset($_POST['qglobal'])) $_POST['qglobal'] = 0;
