@@ -9,7 +9,7 @@
           <th>Spell</th>
           <th>&nbsp;</th>
         </tr>
-<?foreach($char_auras as $char_aura): extract($char_aura);?>
+<?foreach($char_auras as $char_aura): extract((array)$char_aura);?>
         <tr>
           <td align="center"><a href="index.php?editor=player&playerid=<?=$char_aura['id']?>"><?=getPlayerName($char_aura['id'])?> (<?=$char_aura['id']?>)</a></td>
           <td align="center"><?=$char_aura['slot']?></td>

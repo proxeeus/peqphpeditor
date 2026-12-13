@@ -153,7 +153,7 @@ function update_databucket() {
   $new_instance_id = $_POST['instance_id'];
   $databucket = view_databucket($id);
   $fields = '';
-  extract($databucket);
+  extract((array)$databucket);
 
   if ($key != $new_key) $fields .= "`key`=\"" . $new_key . "\", ";
   if ($value != $new_value) $fields .= "value=\"" . $new_value . "\", ";

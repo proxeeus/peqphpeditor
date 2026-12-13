@@ -133,7 +133,7 @@ function update_qglobal() {
   $new_expdate = $_POST['expdate'];
   $qglobal = view_qglobal($old_name, $old_charid, $old_npcid, $old_zoneid);
   $fields = '';
-  extract($qglobal);
+  extract((array)$qglobal);
 
   if ($name != $new_name) $fields .= "name=\"" . $new_name . "\", ";
   if ($value != $new_value) $fields .= "value=\"" . $new_value . "\", ";

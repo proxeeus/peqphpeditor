@@ -306,7 +306,7 @@ function update_zone() {
   global $mysql_content_db, $zoneid;
 
   $oldstats = get_zone();
-  extract($oldstats);
+  extract((array)$oldstats);
 
   $fields = '';
   if ($short_name != $_POST['short_name']) $fields .= "short_name=\"" . $_POST['short_name'] . "\", ";

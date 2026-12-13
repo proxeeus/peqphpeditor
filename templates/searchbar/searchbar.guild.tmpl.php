@@ -7,7 +7,7 @@
                 <option value="">Select a Guild</option>
 <?
   if ($guilds) {
-    foreach ($guilds as $guild): extract($guild);
+    foreach ($guilds as $guild): extract((array)$guild);
 ?>
                 <option value="index.php?editor=<?=$curreditor?>&guildid=<?=$guild['id']?>"<?php if ($currguild == $guild['id']): ?> selected<?php endif;?>><?=$guild['name']?></option>
 <?

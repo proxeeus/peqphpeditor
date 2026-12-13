@@ -8,7 +8,7 @@
     </table>
   </center><br><br>
 <?if($spawnpoints != ''):?>
-<?foreach($spawnpoints as $sp): extract($sp);?>
+<?foreach($spawnpoints as $sp): extract((array)$sp);?>
   <div style="border: 1px solid black; margin-bottom: 15px;">
     <div class="table_header">
       <table width="100%" cellpadding="0" cellspacing="0">

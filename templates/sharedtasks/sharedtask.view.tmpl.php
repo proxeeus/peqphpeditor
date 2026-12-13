@@ -1,4 +1,4 @@
-<?extract($task_data);?>
+<?extract((array)$task_data);?>
   <div class="table_container" style="width: 550px;">
     <div class="table_header">
       <table width="100%" cellpadding="0" cellspacing="0">

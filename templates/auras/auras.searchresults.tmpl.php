@@ -2,7 +2,7 @@
     <div class="table_header">Search Results</div>
     <div class="table_content">
 <?if($results != ''):?>
-<?foreach($results as $result): extract($result);?>
+<?foreach($results as $result): extract((array)$result);?>
       <a href="index.php?editor=auras&type=<?=$type?>&action=2"><?=$type?> - <?=$name?></a><br>
 <?endforeach;?>
 <?endif;?>

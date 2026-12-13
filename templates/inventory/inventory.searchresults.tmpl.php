@@ -5,7 +5,7 @@
 if($search_results != ''):
   $x = 0;
   foreach ($search_results as $result):
-    extract($result);
+    extract((array)$result);
 ?>
       <a href="index.php?editor=inv&action=1&playerid=<?=$result['character_id']?>"><?=getPlayerName($result['character_id'])?> - (<?=$result['character_id']?>)</a><br>
 <?

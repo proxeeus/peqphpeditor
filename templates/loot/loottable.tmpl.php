@@ -130,7 +130,7 @@
           </tr>
 <?
   $chance_total = 0;
-  foreach ($lootdrop['items'] as $item): extract($item);
+  foreach ($lootdrop['items'] as $item): extract((array)$item);
     $total = (($chance/100) * ($lootdrop['probability']/100)) * 100;
     $chance_total += $chance;
     if($lootdrop['probability'] == 0)

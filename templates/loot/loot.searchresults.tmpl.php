@@ -2,7 +2,7 @@
     <div class="table_header">Loot Search Results</div>
     <div class="table_content">
 <?if($results != ''):?>
-<?foreach($results as $result): extract($result);?>
+<?foreach($results as $result): extract((array)$result);?>
 <?
   $z = get_zone_by_npcid($id);
   $zoneid = getZoneIDByName($z);

@@ -16,7 +16,7 @@
             <th align="center">Status</th>
             <th>&nbsp;</th>
           </tr>
-<?foreach($users as $user): extract($user);?>
+<?foreach($users as $user): extract((array)$user);?>
           <tr>
             <td align="left"><?=$login?></td>
             <td align="center"><?echo ($administrator == 1) ? "Admin" : "User";?></td>

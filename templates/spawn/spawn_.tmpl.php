@@ -26,7 +26,7 @@
     </tr>
   </table>
 <br>
-<?foreach($spawngroups as $sg): extract($sg);?>
+<?foreach($spawngroups as $sg): extract((array)$sg);?>
       <div style="border: 1px solid black; margin-bottom: 15px;">
       <div class="table_header">
         <table width="100%" cellpadding="0" cellspacing="0">
@@ -113,7 +113,7 @@
             <th width="25%" align="center">Chance</th>
             <th width="25%" align="center">&nbsp;</th>
           </tr>
-<?$x=0; foreach($npcs as $npc): extract($npc);
+<?$x=0; foreach($npcs as $npc): extract((array)$npc);
   $chance_total += $chance;?>
           <tr bgcolor="#<? echo ($x % 2 == 1) ? "AAAAAA" : "BBBBBB";?>">
             <td>

@@ -449,7 +449,7 @@ function npcs() {
 
   if ($z) {
     $zid = getZoneID($z) . "___";
-    if ($zoneid == "") {
+    if (empty($zoneid)) {
       $zoneid = getZoneID($z);
     }
     $query = "SELECT version FROM zone WHERE id=\"$zoneid\"";
@@ -481,7 +481,7 @@ function npcs_by_merchantid() {
 
   if($z) {
     $zid = getZoneID($z) . "___";
-    if ($zoneid == "") {
+    if (empty($zoneid)) {
       $zoneid = getZoneID($z);
     }
     $query = "SELECT version FROM zone WHERE id=\"$zoneid\"";
@@ -517,7 +517,7 @@ function recipes() {
   global $mysql_content_db, $ts;
 
   $results = array();
-  if ($ts != '') {
+  if (!empty($ts)) {
     $query = "SELECT id, name FROM tradeskill_recipe WHERE tradeskill=$ts ORDER BY name";
     $results = $mysql_content_db->query_mult_assoc($query);
   }
@@ -542,7 +542,7 @@ function npcs_by_spellid() {
 
   if($z) {
     $zid = getZoneID($z) . "___";
-    if ($zoneid == "") {
+    if (empty($zoneid)) {
       $zoneid = getZoneID($z);
     }
     $query = "SELECT version FROM zone WHERE id=$zoneid";

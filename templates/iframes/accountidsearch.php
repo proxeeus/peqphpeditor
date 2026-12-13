@@ -15,7 +15,7 @@ if(isset($_GET['name']) && ($_GET['name'] != '')) {
     echo (count($results) == 50) ? "<i>Results limited to 50. Narrow your search.</i>" : "";
     echo "<ul>";
     foreach($results as $result) {
-      extract($result);
+      extract((array)$result);
       echo "<li><a href=\"javascript:parent.document.getElementById('account').value='$id';parent.hideSearch();parent.prepareTransfer();\">$id: $name</a></li>";
     }
     echo "</ul>";

@@ -19,7 +19,7 @@ if (isset($keys)):
         </tr>
 <?
   foreach ($keys as $key):
-    extract($key);
+    extract((array)$key);
 ?>
         <tr bgcolor="#<? echo ($x % 2 == 0) ? "BBBBBB" : "AAAAAA";?>">
           <td align="center"><?=$key['id']?></td>

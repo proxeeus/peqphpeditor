@@ -9,7 +9,7 @@ $columns = array(
   2 => 'recipe_id'
 );
 
-if ($ts == '' && intval($rec) != '0') {
+if (intval($ts) == 0 && intval($rec) != 0) {
   $ts = getRecipeTradeskill();
   header("Location: index.php?editor=tradeskill&ts=$ts&rec=$rec");
   exit;

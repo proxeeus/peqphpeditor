@@ -5,7 +5,7 @@
               <strong>1.</strong>
               &nbsp;<select OnChange="gotosite(this.options[this.selectedIndex].value)">
                 <option value="">Select a Task</option>
-<?php foreach ($tasks as $task): extract($task);?>
+<?php foreach ($tasks as $task): extract((array)$task);?>
                 <option value="index.php?editor=<?=$curreditor?>&tskid=<?=$id?>"<?php if ($currtask == $id): ?> selected<?php endif;?>><?=$title?> (<?=$id?>)</option>
 <?php endforeach;?>
               </select>

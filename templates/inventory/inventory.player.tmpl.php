@@ -21,7 +21,7 @@ if (isset($inventory) || isset($shared_inventory)):
 endif;
 if (isset($inventory)):
   foreach ($inventory as $inv):
-    extract($inv);
+    extract((array)$inv);
 ?>
         <tr bgcolor="#<? echo ($x % 2 == 0) ? "BBBBBB" : "AAAAAA";?>">
           <td>&nbsp;&nbsp;&nbsp;<?=$inv['slot_id']?> - <?=get_slot_name($inv['slot_id'])?></td>
@@ -34,7 +34,7 @@ if (isset($inventory)):
 endif;
 if (isset($shared_inventory)):
   foreach ($shared_inventory as $s_inv):
-    extract($s_inv);
+    extract((array)$s_inv);
 ?>
         <tr bgcolor="#<? echo ($x % 2 == 0) ? "BBBBBB" : "AAAAAA";?>">
           <td>&nbsp;&nbsp;&nbsp;<?=$s_inv['slot_id']?> - <?=get_slot_name($s_inv['slot_id'])?></td>

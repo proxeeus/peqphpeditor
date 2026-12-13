@@ -8,7 +8,7 @@
            <td class="edit_form_content">
 <?if ($results != ''):?>
              <ul>
-<?foreach($results as $result): extract($result);?>
+<?foreach($results as $result): extract((array)$result);?>
              <li><a href="index.php?editor=spawn&z=<?=$currzone?>&zoneid=<?=$currzoneid?>&npcid=<?=$npcid?>&sid=<?=$sid?>&npc=<?=$id?>&action=8"><?=$name?> (<?=$id?>) (<?=get_zone_by_npcid($id)?>) - Level <?=$level?></a></li>
 <?endforeach;?>
              </ul>

@@ -8,7 +8,7 @@
           <td><strong>Login Count</td>
           <td><strong>Last Login</td>
         </tr>
-<?foreach($accounts as $account): extract($account);?>
+<?foreach($accounts as $account): extract((array)$account);?>
         <tr>
           <td><a href="index.php?editor=account&acctid=<?=$accid?>"><?=$name?></a> (<?=$accid?>)</td>
           <td><?=$count?></td>

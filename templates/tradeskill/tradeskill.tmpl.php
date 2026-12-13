@@ -59,7 +59,7 @@
 <?endif;?>
 <? if (isset($containers) && $containers != ''):?>
         <table width="100%" cellspacing="0" cellpadding="0">
-<? foreach ($containers as $container): extract($container);?>
+<? foreach ($containers as $container): extract((array)$container);?>
           <tr>
             <td width="40%">
 <?if($item_id < 1001):?>
@@ -90,7 +90,7 @@
 <?endif;?>
 <? if (isset($components) && $components != ''):?>
         <table width="100%" cellspacing="0" cellpadding="0">
-<? foreach ($components as $component): extract($component);?>
+<? foreach ($components as $component): extract((array)$component);?>
           <tr>
             <td width="40%">
               <?=$name?> (<a href="index.php?editor=items&ts=<?=$ts?>&rec=<?=$rec?>&tsid=<?=$id?>&id=<?=$item_id?>&action=2"><?=$item_id?></a>)
@@ -123,7 +123,7 @@
 <?endif;?>
 <? if (isset($products) && $products != ''):?>
         <table width="100%" cellspacing="0" cellpadding="0">
-<? foreach ($products as $product): extract($product);?>
+<? foreach ($products as $product): extract((array)$product);?>
           <tr>
             <td width="40%">
               <?=$name?> (<a href="index.php?editor=items&ts=<?=$ts?>&rec=<?=$rec?>&tsid=<?=$id?>&id=<?=$item_id?>&action=2"><?=$item_id?></a>)

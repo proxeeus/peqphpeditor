@@ -130,7 +130,7 @@ if(isset($_GET['search']) && ($_GET['search'] != '')) {
               <th width="25%" align="center">Classes</th>
               <th width="20%" align="center">Expansion</th>
             </tr>
-            <? $x=0; foreach($results as $result): extract($result);?>
+            <? $x=0; foreach($results as $result): extract((array)$result);?>
             <tr bgcolor="#<? echo ($x % 2 == 0) ? "CCCCCC" : "AAAAAA"; $x++;?>">
               <td align="center"><?=$skill_id?></td>
               <td></td>

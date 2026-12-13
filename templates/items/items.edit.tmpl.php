@@ -914,7 +914,7 @@ endif;
               <td align="left" width="10%">
                 Faction Mod 1:<br>
                 <select class="left" name="factionmod1">
-<?foreach($factions as $faction): extract($faction);?>
+<?foreach($factions as $faction): extract((array)$faction);?>
                   <option value="<?=$id?>"<? echo ($id == $factionmod1) ? " selected" : ""?>><?=$name?></option>
 <?endforeach;?>
                 </select>
@@ -923,7 +923,7 @@ endif;
               <td align="left" width="10%">
                 Faction Mod 2:<br>
                 <select class="left" name="factionmod2">
-<?foreach($factions as $faction): extract($faction);?>
+<?foreach($factions as $faction): extract((array)$faction);?>
                   <option value="<?=$id?>"<? echo ($id == $factionmod2) ? " selected" : ""?>><?=$name?></option>
 <?endforeach;?>
                 </select>
@@ -934,7 +934,7 @@ endif;
               <td align="left" width="10%">
                 Faction Mod 3:<br>
                 <select class="left" name="factionmod3">
-<?foreach($factions as $faction): extract($faction);?>
+<?foreach($factions as $faction): extract((array)$faction);?>
                   <option value="<?=$id?>"<? echo ($id == $factionmod3) ? " selected" : ""?>><?=$name?></option>
 <?endforeach;?>
                 </select>
@@ -943,7 +943,7 @@ endif;
               <td align="left" width="10%">
                 Faction Mod 4:<br>
                 <select class="left" name="factionmod4">
-<?foreach($factions as $faction): extract($faction);?>
+<?foreach($factions as $faction): extract((array)$faction);?>
                   <option value="<?=$id?>"<? echo ($id == $factionmod4) ? " selected" : ""?>><?=$name?></option>
 <?endforeach;?>
                 </select>

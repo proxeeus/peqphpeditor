@@ -628,7 +628,7 @@ function mobs_using_loottable() {
   if($ltid > 0) {
     $query = "SELECT id, name FROM npc_types WHERE loottable_id=$ltid";
     $results = $mysql_content_db->query_mult_assoc($query);
-    $count = count($results);
+    $count = count((array)$results);
     return array("count"=>$count, "mobs"=>$results);
   }
   else {

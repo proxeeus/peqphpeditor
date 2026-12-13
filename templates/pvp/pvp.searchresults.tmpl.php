@@ -2,7 +2,7 @@
     <div class="table_header">Search Results</div>
     <div class="table_content">
 <?if($results != ''):?>
-<?foreach($results as $result): extract($result);?>
+<?foreach($results as $result): extract((array)$result);?>
       <a href="index.php?editor=pvp&playerid=<?=$id?>&action=2"><?=$name?> (<?=$id?>)</a><br>
 <?endforeach;?>
 <?endif;?>

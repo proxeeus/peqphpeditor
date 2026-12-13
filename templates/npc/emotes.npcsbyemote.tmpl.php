@@ -14,7 +14,7 @@
           <td align="center"><strong>Name</strong></td>
         </tr>
 <?$x=0;
-foreach($npclist as $npc): extract($npc)?>
+foreach($npclist as $npc): extract((array)$npc)?>
         <tr bgcolor="#<? echo ($x % 2 == 0) ? "BBBBBB" : "AAAAAA";?>">
           <td align="center" width="20%"><a href="index.php?editor=npc&npcid=<?=$npc['id']?>"><?=$npc['id']?></a></td>
           <td align="center" width="80%"><a href="index.php?editor=npc&npcid=<?=$npc['id']?>"><?=$npc['name']?></a></td>
