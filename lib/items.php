@@ -1238,8 +1238,23 @@ function get_items_diff($column) {
   }
 }
 
+// Evolving items are later-era: a Trilogy database has no items_evolving_details table.
+function evolving_table_exists() {
+  global $mysql_content_db;
+  static $exists = null;
+
+  if ($exists === null) {
+    $exists = (bool) $mysql_content_db->query_assoc("SHOW TABLES LIKE 'items_evolving_details'");
+  }
+  return $exists;
+}
+
 function get_evolving_items() {
   global $mysql_content_db;
+
+  if (!evolving_table_exists()) {
+    return null;
+  }
 
   $query = "SELECT * FROM items_evolving_details ORDER BY item_evo_id, item_evolve_level";
   $results = $mysql_content_db->query_mult_assoc($query);
@@ -1254,6 +1269,10 @@ function get_evolving_items() {
 
 function get_evolving_item($id) {
   global $mysql_content_db;
+
+  if (!evolving_table_exists()) {
+    return null;
+  }
 
   $query = "SELECT * FROM items_evolving_details WHERE id = $id";
   $result = $mysql_content_db->query_assoc($query);
@@ -1284,6 +1303,10 @@ function get_evolving_details($item_id) {
 function get_evolving_id($item_id) {
   global $mysql_content_db;
 
+  if (!evolving_table_exists()) {
+    return null;
+  }
+
   $query = "SELECT item_evo_id FROM items_evolving_details WHERE item_id = $item_id LIMIT 1";
   $result = $mysql_content_db->query_assoc($query);
 
@@ -1297,6 +1320,10 @@ function get_evolving_id($item_id) {
 
 function get_evolving_item_id($id) {
   global $mysql_content_db;
+
+  if (!evolving_table_exists()) {
+    return 0;
+  }
 
   $query = "SELECT item_id FROM items_evolving_details WHERE id = $id LIMIT 1";
   $result = $mysql_content_db->query_assoc($query);
